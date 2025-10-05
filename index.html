@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Number Login with OTP</title>
+  <link rel="shortcut icon" href="./otp.jpg" type="image/x-icon">
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background-color: skyblue;
+    }
+    .box {
+      background-color: whitesmoke;
+      padding: 20px;
+      margin: 80px auto;
+      width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px: gray;
+    }
+    input, button {
+      width: 80%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #888;
+      
+    }
+    .otp-box {
+      margin: 10px 0;
+      font-weight: bold;
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>📱 Login with Phone</h2>
+    <input type="tel" id="phone" placeholder="Enter phone number">
+    <button onclick="sendOtp()">Send OTP</button>
+
+    <div id="otpSection" style="display:none;">
+      <p class="otp-box">Your OTP: <span id="showOtp"></span></p>
+      <input type="text" id="otpInput" placeholder="Enter OTP">
+      <button onclick="verifyOtp()">Verify</button>
+    </div>
+
+    <p id="message"></p>
+  </div>
+
+  <script>
+    let generatedOtp = "";
+
+    function sendOtp() {
+      const phone = document.getElementById("phone").value;
+      if (!phone) {
+        alert("Please enter phone number!");
+        return;
+      }
+      // Generate 6-digit OTP
+      generatedOtp = Math.floor(100000 + Math.random() * 900000);
+      document.getElementById("showOtp").innerText = generatedOtp;
+      document.getElementById("otpSection").style.display = "block";
+      document.getElementById("message").innerText = 
+        `An OTP has been sent to ${phone}`;
+    }
+
+    function verifyOtp() {
+      const userOtp = document.getElementById("otpInput").value;
+      if (userOtp == generatedOtp) {
+        document.getElementById("message").innerText = "✅ Login Successful!";
+        document.getElementById("message").style.color = "green";
+      } else {
+        document.getElementById("message").innerText = "❌ Invalid OTP. Try again!";
+        document.getElementById("message").style.color = "red";
+      }
+    }
+  </script>
+</body>
+</html>
